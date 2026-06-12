@@ -1,0 +1,10 @@
+# Add Python dependencies here.
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+xgboost
+joblib
+pydantic
+python-multipart

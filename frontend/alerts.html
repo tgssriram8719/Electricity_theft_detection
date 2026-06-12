@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theft Alerts | Power Theft Detection</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>PowerShield AI</h2>
+        <p>Grid Command Center</p>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <a class="nav-item" href="dashboard.html">Dashboard</a>
+        <a class="nav-item" href="dashboard.html#live-monitoring">Live Monitoring</a>
+        <a class="nav-item active" href="alerts.html">Theft Alerts</a>
+        <a class="nav-item" href="consumer.html">Consumer Analysis</a>
+        <a class="nav-item" href="dashboard.html#reports">Reports</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Operational Risk Queue</p>
+          <h1>Theft Alerts</h1>
+        </div>
+        <span id="alerts-source" class="chip">Loading data...</span>
+      </header>
+
+      <section class="card table-card">
+        <div class="card-head">
+          <h3>Suspicious Consumers</h3>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" aria-label="Suspicious consumers table">
+            <thead>
+              <tr>
+                <th>Meter ID</th>
+                <th>Consumer ID</th>
+                <th>Area</th>
+                <th>Risk Score</th>
+                <th>Status</th>
+                <th>Estimated Loss</th>
+                <th>Recommended Action</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-tbody">
+              <tr>
+                <td colspan="7" class="muted-text">Loading alerts...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/alerts.js"></script>
+</body>
+</html>

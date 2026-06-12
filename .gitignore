@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pkl
+*.h5
+*.keras
+*.joblib
+data/raw/
+data/processed/
+.env

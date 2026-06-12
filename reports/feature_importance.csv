@@ -1,0 +1,14 @@
+Feature,Importance
+std_consumption,0.14313719
+range_consumption,0.11001722
+max_consumption,0.10883947
+consumption_cv,0.088745944
+total_consumption,0.06768141
+low_usage_days,0.06760545
+median_consumption,0.06732741
+high_usage_days,0.06608578
+zero_days,0.0639184
+avg_consumption,0.06325937
+min_consumption,0.061201103
+sudden_drop_count,0.048172187
+sudden_spike_count,0.044008974

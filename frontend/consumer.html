@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consumer Analysis | Power Theft Detection</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>PowerShield AI</h2>
+        <p>Grid Command Center</p>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <a class="nav-item" href="dashboard.html">Dashboard</a>
+        <a class="nav-item" href="dashboard.html#live-monitoring">Live Monitoring</a>
+        <a class="nav-item" href="alerts.html">Theft Alerts</a>
+        <a class="nav-item active" href="consumer.html">Consumer Analysis</a>
+        <a class="nav-item" href="dashboard.html#reports">Reports</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Investigation Assistant</p>
+          <h1>Consumer Analysis</h1>
+        </div>
+      </header>
+
+      <section class="card section-block">
+        <form id="consumer-search-form" class="search-form">
+          <label for="consumer-query">Search by Consumer ID or Meter ID</label>
+          <div class="search-row">
+            <input id="consumer-query" type="text" placeholder="Example: C-1002 or MTR-9982" required />
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="consumer-result" class="card section-block">
+        <div class="card-head">
+          <h3>Consumer Details</h3>
+        </div>
+        <div id="consumer-details" class="details-grid"></div>
+
+        <h4>Consumption History (kWh)</h4>
+        <div id="consumption-history" class="history-chips"></div>
+
+        <h4>Risk Score</h4>
+        <div class="risk-track">
+          <div id="consumer-risk-bar" class="risk-fill" style="width: 0%;"></div>
+        </div>
+        <p id="consumer-risk-label" class="muted-text">No data</p>
+
+        <h4>Theft Reasons</h4>
+        <ul id="theft-reasons" class="reasons-list"></ul>
+
+        <h4>Inspection Recommendation</h4>
+        <p id="inspection-recommendation" class="muted-text">Search a consumer to view recommendation.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("consumer-search-form");
+      const queryInput = document.getElementById("consumer-query");
+      const detailsContainer = document.getElementById("consumer-details");
+      const historyContainer = document.getElementById("consumption-history");
+      const riskBar = document.getElementById("consumer-risk-bar");
+      const riskLabel = document.getElementById("consumer-risk-label");
+      const reasonsList = document.getElementById("theft-reasons");
+      const recommendationText = document.getElementById("inspection-recommendation");
+
+      const fallbackConsumer = {
+        consumer_id: "C-1002",
+        meter_id: "MTR-9982",
+        name: "Arun Kumar",
+        area: "North Zone",
+        tariff: "Domestic LT",
+        risk_score: 82,
+        risk_level: "High",
+        consumption_history: [320, 315, 301, 182, 170, 168],
+        theft_reasons: [
+          "Abrupt night-time load drop",
+          "Repeated meter tamper event",
+          "Billing to consumption mismatch"
+        ],
+        recommendation: "Schedule field inspection within 24 hours and verify meter seal integrity."
+      };
+
+      function setDetails(data) {
+        const rows = [
+          ["Consumer ID", data.consumer_id || "-"],
+          ["Meter ID", data.meter_id || "-"],
+          ["Name", data.name || "-"],
+          ["Area", data.area || "-"],
+          ["Tariff", data.tariff || "-"],
+          ["Risk Level", data.risk_level || "-"]
+        ];
+
+        detailsContainer.innerHTML = rows
+          .map(function (item) {
+            return '<div class="detail-item"><span>' + item[0] + '</span><strong>' + item[1] + "</strong></div>";
+          })
+          .join("");
+
+        const history = Array.isArray(data.consumption_history) ? data.consumption_history : [];
+        historyContainer.innerHTML = history.length
+          ? history.map(function (v, index) {
+              return '<span class="history-chip">M' + (index + 1) + ": " + v + "</span>";
+            }).join("")
+          : '<span class="muted-text">No consumption history available.</span>';
+
+        const score = Number(data.risk_score || 0);
+        const bounded = Math.max(0, Math.min(100, score));
+        riskBar.style.width = bounded + "%";
+        riskBar.className = "risk-fill " + window.PowerAPI.getRiskClass(data.risk_level || "Low");
+        riskLabel.textContent = "Risk Score: " + bounded + " / 100";
+
+        const reasons = Array.isArray(data.theft_reasons) ? data.theft_reasons : [];
+        reasonsList.innerHTML = reasons.length
+          ? reasons.map(function (r) { return "<li>" + r + "</li>"; }).join("")
+          : "<li>No strong theft indicators found.</li>";
+
+        recommendationText.textContent = data.recommendation || "No recommendation available.";
+      }
+
+      async function loadConsumer(query) {
+        try {
+          const data = await window.PowerAPI.getConsumer(query);
+          setDetails(data);
+        } catch (error) {
+          setDetails(fallbackConsumer);
+        }
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const query = queryInput.value.trim();
+        if (!query) {
+          return;
+        }
+        loadConsumer(query);
+      });
+
+      setDetails(fallbackConsumer);
+    })();
+  </script>
+</body>
+</html>

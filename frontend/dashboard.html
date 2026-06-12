@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Power Theft Detection</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>PowerShield AI</h2>
+        <p>Grid Command Center</p>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <a class="nav-item active" href="dashboard.html">Dashboard</a>
+        <a class="nav-item" href="dashboard.html#live-monitoring">Live Monitoring</a>
+        <a class="nav-item" href="alerts.html">Theft Alerts</a>
+        <a class="nav-item" href="consumer.html">Consumer Analysis</a>
+        <a class="nav-item" href="dashboard.html#reports">Reports</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">AI-Based Real-Time Power Theft Detection System</p>
+          <h1>Operational Dashboard</h1>
+        </div>
+        <span id="last-updated" class="chip">Loading...</span>
+      </header>
+
+      <section class="kpi-grid" aria-label="Key Metrics">
+        <article class="card kpi-card">
+          <h3>Total Consumers</h3>
+          <p id="kpi-total" class="kpi-value">0</p>
+        </article>
+        <article class="card kpi-card">
+          <h3>Normal Consumers</h3>
+          <p id="kpi-normal" class="kpi-value">0</p>
+        </article>
+        <article class="card kpi-card">
+          <h3>Suspicious Consumers</h3>
+          <p id="kpi-suspicious" class="kpi-value">0</p>
+        </article>
+        <article class="card kpi-card">
+          <h3>High Risk Consumers</h3>
+          <p id="kpi-high-risk" class="kpi-value">0</p>
+        </article>
+        <article class="card kpi-card highlight">
+          <h3>Estimated Revenue Loss</h3>
+          <p id="kpi-loss" class="kpi-value">Rs 0</p>
+        </article>
+      </section>
+
+      <section class="chart-grid" aria-label="Risk Charts">
+        <article class="card chart-card">
+          <div class="card-head">
+            <h3>Risk Level Distribution</h3>
+          </div>
+          <canvas id="risk-distribution-chart" height="260" aria-label="Risk level distribution chart"></canvas>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-head">
+            <h3>Monthly Theft Trend</h3>
+          </div>
+          <canvas id="monthly-theft-chart" height="260" aria-label="Monthly theft trend chart"></canvas>
+        </article>
+
+        <article class="card chart-card full-width">
+          <div class="card-head">
+            <h3>Area-wise Theft Cases</h3>
+          </div>
+          <canvas id="area-theft-chart" height="280" aria-label="Area-wise theft chart"></canvas>
+        </article>
+      </section>
+
+      <section id="live-monitoring" class="card section-block" aria-label="Live Monitoring">
+        <div class="card-head">
+          <h3>Live Monitoring</h3>
+        </div>
+        <p class="muted-text">
+          Real-time incoming meter events are scored continuously. Consumers with abrupt
+          load drops, billing anomalies, or repeated tamper signals are prioritized.
+        </p>
+      </section>
+
+      <section id="reports" class="card section-block" aria-label="Reports">
+        <div class="card-head">
+          <h3>Reports</h3>
+        </div>
+        <p class="muted-text">
+          Export summary snapshots and monthly theft trend reports for field teams and audit review.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
